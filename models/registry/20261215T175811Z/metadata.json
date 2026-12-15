@@ -1,0 +1,99 @@
+{
+  "city": "Lahore",
+  "schema_version": "lahore-aqi-v2",
+  "feature_columns": [
+    "pm10",
+    "pm2_5",
+    "carbon_monoxide",
+    "nitrogen_dioxide",
+    "sulphur_dioxide",
+    "ozone",
+    "hour",
+    "month",
+    "day",
+    "day_of_week",
+    "aqi_lag1",
+    "aqi_lag2",
+    "aqi_lag3",
+    "aqi_rolling_mean"
+  ],
+  "target_columns": [
+    "day1_target",
+    "day2_target",
+    "day3_target"
+  ],
+  "training_rows": 313,
+  "test_rows": 79,
+  "training_end": "2026-09-24T00:00:00+00:00",
+  "metrics": {
+    "day1": {
+      "rmse": 28.917555307981136,
+      "mae": 21.131715189864696,
+      "r2": 0.6856647715391774
+    },
+    "day2": {
+      "rmse": 41.50605575566435,
+      "mae": 28.81621439050072,
+      "r2": 0.3515203498219779
+    },
+    "day3": {
+      "rmse": 48.39294661580952,
+      "mae": 32.03904010100662,
+      "r2": 0.11720941253984485
+    }
+  },
+  "candidate_metrics": {
+    "day1": {
+      "RandomForestRegressor": {
+        "rmse": 34.68159975822042,
+        "mae": 22.85978237449457,
+        "r2": 0.5478649757929039
+      },
+      "Ridge": {
+        "rmse": 28.917555307981136,
+        "mae": 21.131715189864696,
+        "r2": 0.6856647715391774
+      }
+    },
+    "day2": {
+      "RandomForestRegressor": {
+        "rmse": 43.7395519412515,
+        "mae": 28.722443712275464,
+        "r2": 0.2798514647974234
+      },
+      "Ridge": {
+        "rmse": 41.50605575566435,
+        "mae": 28.81621439050072,
+        "r2": 0.3515203498219779
+      }
+    },
+    "day3": {
+      "RandomForestRegressor": {
+        "rmse": 48.39294661580952,
+        "mae": 32.03904010100662,
+        "r2": 0.11720941253984485
+      },
+      "Ridge": {
+        "rmse": 49.0087091658321,
+        "mae": 33.49262084887269,
+        "r2": 0.09460083847015244
+      }
+    }
+  },
+  "selected_models": {
+    "day1": "Ridge",
+    "day2": "Ridge",
+    "day3": "RandomForestRegressor"
+  },
+  "data_source": "Feast cloud PostgreSQL historical retrieval, resampled to one row per calendar day",
+  "forecast_granularity": "daily (day1=+24h, day2=+48h, day3=+72h)",
+  "model_type": "per-horizon best model from RandomForestRegressor and Ridge",
+  "trained_at": "2026-12-15T17:58:11.954928+00:00",
+  "horizons": [
+    "day1",
+    "day2",
+    "day3"
+  ],
+  "version": "20261215T175811Z",
+  "approved": true
+}
